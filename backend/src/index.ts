@@ -26,20 +26,23 @@ const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:3000")
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+const healthPayload = () => ({
+  status: "ok",
+  service: "aurelia-backend",
+  smtpConfigured: Boolean(getMailConfig()),
+  timestamp: new Date().toISOString(),
+});
+
 export const app = new Elysia()
   .use(
     cors({
-      origin: allowedOrigins.length > 0 ? allowedOrigins : true,
+      origin: process.env.CORS_ORIGIN ? allowedOrigins : true,
       methods: ["GET", "POST", "OPTIONS"],
       allowedHeaders: ["Content-Type"],
     })
   )
-  .get("/health", () => ({
-    status: "ok",
-    service: "aurelia-backend",
-    smtpConfigured: Boolean(getMailConfig()),
-    timestamp: new Date().toISOString(),
-  }))
+  .get("/health", healthPayload)
+  .get("/api/health", healthPayload)
   .post(
     "/api/contact",
     async ({ body, request, set }) => {
@@ -102,3 +105,5 @@ if (import.meta.main) {
   app.listen(port);
   console.log(`The Aurelia Elysia backend listening on http://localhost:${port}`);
 }
+
+export default app;
