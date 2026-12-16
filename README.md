@@ -1,6 +1,7 @@
 # THE AURELIA — Interactive 3D Luxury Residential Experience
 
 An interactive pre-construction 3D web platform for **The Aurelia Residences** (`740 Promenade Way, Marina Heights`), built with **Next.js + React Three Fiber (Three.js)** on the frontend and **Bun + Elysia** on the backend with real SMTP email delivery.
+Live: https://aurelia-residency.vercel.app/
 
 ---
 
